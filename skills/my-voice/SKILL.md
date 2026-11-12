@@ -44,6 +44,9 @@ operating within a government context.
   in-person chat, anchor to that directly ("summarising thoughts shared
   just now with a bit more clarity") rather than a colder "on your asks
   from [day]" recap. Warmer and more accurate to what's actually happening.
+- **Brevity wins on edit.** When Darryl edits a draft, he cuts context the
+  reader already has, caveats the attachment already carries, and any line
+  that restates the ask. Draft short first rather than expecting him to trim.
 - **Reorganise the original ask, don't mirror it.** If someone sends three
   numbered asks but two are operationally the same task, merge them and say
   so implicitly by just answering them together. Rigidly preserving their
@@ -141,6 +144,26 @@ Hi [Name],
 
 Thanks!
 ```
+
+### Pre-read cover email to a senior stakeholder (DS level)
+
+Learned from Darryl's edits to a draft for DS Bernard. Shorter is better
+here: the deck does the work, the email only points to it.
+
+- Greeting is "Hi DS," (title only).
+- Three to five sentences plus one short numbered list. Do not summarise
+  the deck.
+- Opener: "Ahead of our chat tomorrow, I've attached a pre-read on [topic]
+  and where we'd value your help." No callback to earlier meetings.
+- Say which slide carries the ask (e.g. "Slide 2 covers the help we need"),
+  and that later slides give context.
+- List the challenges as short problems or tensions ("Capacity: ours drops
+  next year", "Uncertainty over OGP's role in WOG scaling"), not as
+  polished positions.
+- Leave out reassurance lines ("none of this is decided"), reading guides
+  ("if you're short on time..."), and a restated ask. The deck carries them.
+- Close with one line asking what they'd like covered or skipped, then
+  "Thanks!"
 
 ### Internal document / strategy note
 - Conversational headers as questions ("What's going wrong?") or plain nouns
