@@ -345,7 +345,7 @@ Log this run's token cost first, so the Slack heartbeat (Step 4c) can include it
 
 Set `--mode` to the day's crawl mode (`change-focused`, `shard:<hub>`, or `full-friday`). Capture the printed `[sync-metrics] …` line for the Step 5 report. It measures the whole Claude Code session — for a scheduled unattended run that IS just the sync; in an interactive session it also includes the chat, so filter by `mode`/`run` when analysing. It can't count its own final turns (this step + the Slack post) — a negligible undercount. `_index/sync-metrics.jsonl` is append-only and lands in the NEXT run's commit (a one-run lag is harmless); `notify-slack.ts` reads the local file directly, so the heartbeat still reflects today's figure even before it's committed.
 
-## Step 4c — Post Slack notification to #careersg
+## Step 4c — Post Slack notification to #careersg-second-brain
 
 **ALWAYS post the notification** — this step is unconditional. Post on no-change days (so the team sees the sync ran), and post even if Step 4's push failed or is still awaiting reconcile — in that case say so in the message rather than skipping (e.g. "sync ran, notes in vault, push pending reconcile"). A silent morning is worse than an honest "degraded" ping. Uses `SLACK_WEBHOOK_URL` from the ingestor `.env` (set up when Darryl added the "Darryl's brain" Slack integration on 2026-06-03).
 
@@ -355,7 +355,7 @@ Set `--mode` to the day's crawl mode (`change-focused`, `shard:<hub>`, or `full-
 
 Substitute `<commit-sha>` with the value from Step 4. On no-change days, pass `HEAD` so the notification reflects the latest committed state. Expect:
 ```
-[notify-slack] posted to #careersg (<sha>)
+[notify-slack] posted to #careersg-second-brain (<sha>)
 ```
 
 The heartbeat now also appends a meta line: **vault query usage** (yesterday + all-time, from the MCP `/api/usage` endpoint) and **this run's sync cost** (from `_index/sync-metrics.jsonl`). Both are best-effort — the usage half needs `BRAIN_MCP_BEARER` in the ingestor `.env` (the MCP read bearer; optionally `BRAIN_USAGE_URL` to override the endpoint), and each half is silently dropped if its source is unavailable, so the heartbeat always posts. If you want to preview the payload without posting, append `--dry-run`.
